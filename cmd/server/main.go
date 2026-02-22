@@ -9,6 +9,8 @@ import (
 	handl "github.com/bereke1t2/addis-stream/internal/delivery/http"
 	"github.com/bereke1t2/addis-stream/internal/infrastructure/persistence"
 	"github.com/bereke1t2/addis-stream/internal/usecase"
+	"github.com/prometheus/client_golang/prometheus/promhttp"
+
 )
 
 
@@ -29,6 +31,7 @@ func main() {
 
 	// Set up HTTP server
 	http.HandleFunc("/ping", handler.PingHandler)
+	http.Handle("/metrics", promhttp.Handler())
 	log.Println("Server is running on port 9090...")
 	if err := http.ListenAndServe(":9090", nil); err != nil {
 		log.Fatalf("Failed to start server: %v", err)
