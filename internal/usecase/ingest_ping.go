@@ -42,6 +42,11 @@ func (uc *TaxiUseCase) processPings() {
         
         log.Printf("[WORKER] Finished ID: %s at %s", ping.ID, time.Now().Format("15:04:05"))
         
-        _ = uc.repo.Store(context.Background(), ping)
+        err := uc.repo.Store(context.Background(), ping)
+		if err != nil {
+			log.Printf("[ERROR] Failed to save to Postgres: %v", err)
+		} else {
+			log.Printf("[SUCCESS] Saved ID: %s to Database", ping.ID)
+		}
     }
 }
