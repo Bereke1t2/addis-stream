@@ -1,8 +1,11 @@
 package main
 
 import (
+	"database/sql"
 	"log"
 	"net/http"
+	"os"
+
 	handl "github.com/bereke1t2/addis-stream/internal/delivery/http"
 	"github.com/bereke1t2/addis-stream/internal/infrastructure/persistence"
 	"github.com/bereke1t2/addis-stream/internal/usecase"
@@ -10,7 +13,15 @@ import (
 
 
 func main() {
-	repo := persistence.NewConsoleTaxiRepository()
+
+	// Initialize database connection
+	db, err := sql.Open("postgres", os.Getenv("DB_URL"))
+	if err != nil {
+		log.Fatalf("Failed to connect to database: %v", err)
+	}
+	defer db.Close()
+
+	repo := persistence.NewPostgresTaxiRepository(db)
     useCase := usecase.NewTaxiUseCase(repo) // useCase is a *TaxiUseCase
 
     // Pass the pointer directly
